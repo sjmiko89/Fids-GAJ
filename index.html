@@ -1,0 +1,2563 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIDS Status Perbaikan &amp; Docking Armada Kapal — PT. Galangan Aliran Jaya</title>
+  <style>
+    /* ==========================================================================
+       100% SELF-CONTAINED AIRPORT FIDS STYLESHEET (ZERO EXTERNAL REQUESTS)
+       ========================================================================== */
+    :root {
+      --bg-void: #060b16;
+      --bg-panel: #0d1526;
+      --bg-panel-alt: #131f38;
+      --bg-row-hover: #182746;
+      --border-subtle: #1e2d4a;
+      --border-strong: #32466e;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.14);
+      --amber-border: rgba(251, 191, 36, 0.45);
+      --emerald: #34d399;
+      --emerald-bg: rgba(16, 185, 129, 0.15);
+      --emerald-border: rgba(52, 211, 153, 0.45);
+      --sky: #38bdf8;
+      --sky-bg: rgba(56, 189, 248, 0.14);
+      --sky-border: rgba(56, 189, 248, 0.42);
+      --rose: #fb7185;
+      --rose-bg: rgba(244, 63, 94, 0.16);
+      --rose-border: rgba(251, 113, 133, 0.5);
+      --cyan: #22d3ee;
+      --purple: #c084fc;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    html.tv-large-mode {
+      font-size: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.08), transparent 40%),
+        radial-gradient(circle at 88% 0%, rgba(251, 191, 36, 0.07), transparent 40%);
+    }
+
+    .font-mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Main Container */
+    .app-shell {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px 14px 44px 14px;
+      max-width: 100%;
+    }
+
+    /* 1. TOP AIRPORT HEADER */
+    .fids-header {
+      background: linear-gradient(180deg, #0d1526 0%, #09101f 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(56, 189, 248, 0.16));
+      border: 1px solid var(--amber-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--amber);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 3px;
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald);
+      font-weight: 700;
+      font-size: 0.68rem;
+    }
+
+    .sync-pill.error {
+      background: var(--rose-bg);
+      border-color: var(--rose-border);
+      color: var(--rose);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: currentColor;
+      animation: pulseAnim 1.6s infinite;
+    }
+
+    @keyframes pulseAnim {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+
+    /* Center 3-Page Airport Switcher Pills */
+    .page-nav {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-void);
+      border: 1px solid var(--border-subtle);
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .page-pill {
+      border: none;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .page-pill:hover {
+      background: rgba(255, 255, 255, 0.07);
+      color: #fff;
+    }
+
+    .page-pill.active {
+      background: var(--amber);
+      color: #060b16;
+      box-shadow: 0 2px 10px rgba(251, 191, 36, 0.35);
+    }
+
+    /* Right Controls & Digital WITA Clock */
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .control-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-void);
+      border: 1px solid var(--border-subtle);
+      padding: 4px;
+      border-radius: 11px;
+    }
+
+    .ctrl-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 6px 9px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--bg-panel-alt);
+      color: #fff;
+    }
+
+    .ctrl-btn.tv-active {
+      background: var(--amber);
+      color: #060b16;
+      font-weight: 800;
+    }
+
+    .ctrl-btn.sheet-btn {
+      background: var(--sky-bg);
+      border-color: var(--sky-border);
+      color: var(--sky);
+    }
+
+    .ctrl-btn.sheet-btn:hover {
+      background: rgba(56, 189, 248, 0.25);
+    }
+
+    .clock-box {
+      text-align: right;
+      padding-left: 8px;
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    .clock-time {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--amber);
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+    }
+
+    .clock-date {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+
+    /* 2. KPI SUMMARY STRIP (5 CARDS + AUTO-CYCLE BAR) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 1150px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .kpi-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-card.sky { border-color: var(--sky-border); }
+    .kpi-card.amber { border-color: var(--amber-border); }
+    .kpi-card.rose { border-color: var(--rose-border); }
+    .kpi-card.emerald { border-color: var(--emerald-border); }
+
+    .kpi-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .kpi-card.sky .kpi-label, .kpi-card.sky .kpi-val { color: var(--sky); }
+    .kpi-card.amber .kpi-label, .kpi-card.amber .kpi-val { color: var(--amber); }
+    .kpi-card.rose .kpi-label, .kpi-card.rose .kpi-val { color: var(--rose); }
+    .kpi-card.emerald .kpi-label, .kpi-card.emerald .kpi-val { color: var(--emerald); }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+
+    .kpi-tag {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .cycle-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .cycle-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .cycle-page {
+      font-weight: 800;
+      color: var(--amber);
+    }
+
+    .cycle-sec {
+      color: var(--text-muted);
+      font-size: 0.66rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-panel-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sky), var(--amber), var(--emerald));
+      transition: width 0.1s linear;
+    }
+
+    /* 3. MAIN BOARD CARD & TABLES */
+    .board-card {
+      flex: 1;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .sub-bar {
+      background: rgba(6, 11, 22, 0.9);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 8px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sub-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      text-transform: uppercase;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-panel);
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--sky);
+    }
+
+    .filter-pill.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #060b16;
+      font-weight: 800;
+    }
+
+    .search-box {
+      position: relative;
+      width: 260px;
+      max-width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 5px 10px 5px 28px;
+      color: var(--text-primary);
+      font-size: 0.75rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--sky);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      flex: 1;
+    }
+
+    table.fids-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    table.fids-table thead th {
+      background: #070d1b;
+      border-bottom: 2px solid var(--border-strong);
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    table.fids-table tbody tr {
+      border-bottom: 1px solid rgba(30, 45, 74, 0.9);
+      transition: background-color 0.15s ease;
+      animation: rowFlipIn 0.25s ease backwards;
+    }
+
+    table.fids-table tbody tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    table.fids-table tbody tr:hover {
+      background: var(--bg-row-hover);
+    }
+
+    table.fids-table tbody tr.urgent-row {
+      background: rgba(244, 63, 94, 0.1);
+    }
+
+    table.fids-table td {
+      padding: 10px 12px;
+      vertical-align: middle;
+      font-size: 0.86rem;
+    }
+
+    html.tv-large-mode table.fids-table td {
+      padding: 13px 14px;
+      font-size: 0.96rem;
+    }
+
+    @keyframes rowFlipIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cell Typography & Badges */
+    .wo-code {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: var(--text-primary);
+    }
+
+    .urgent-mini {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #e11d48;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .vessel-name {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: #ffffff;
+      letter-spacing: 0.01em;
+    }
+
+    .loc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: #060b16;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .sec-badge {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: var(--bg-panel-alt);
+      border: 1px solid var(--border-strong);
+      color: #e2e8f0;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .uraian-text {
+      color: var(--text-primary);
+      font-weight: 600;
+      line-height: 1.38;
+    }
+
+    .tech-text {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* High-Contrast Airport Status Pills */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .st-progress {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .st-open {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+    }
+
+    .st-urgent {
+      background: var(--rose-bg);
+      border: 1px solid var(--rose-border);
+      color: var(--rose);
+    }
+
+    .st-close {
+      background: var(--sky-bg);
+      border: 1px solid var(--sky-border);
+      color: var(--sky);
+    }
+
+    .st-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Docking Progress Bar */
+    .dock-prog-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 96px;
+    }
+
+    .dock-prog-pct {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .dock-prog-bar {
+      width: 100%;
+      height: 7px;
+      background: var(--bg-panel-alt);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .dock-prog-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    /* 3A-1. HALAMAN 1 (STATUS WO): STICKY HEADER + AUTO-SCROLL VIEWPORT */
+    /* Page 1 is locked to the screen height so header, KPI strip & ticker stay
+       visible; only the WO table area scrolls (manually or automatically). */
+    body.wo-fit {
+      height: 100vh;
+      height: 100dvh;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    body.wo-fit .app-shell {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    body.wo-fit #page-wo {
+      min-height: 0;
+    }
+
+    #page-wo .wo-scroll {
+      position: relative;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+
+    #page-wo .wo-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+    #page-wo .wo-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
+    #page-wo .wo-scroll::-webkit-scrollbar-track { background: transparent; }
+
+    #page-wo table.fids-table {
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    #page-wo table.fids-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      border-bottom: 0;
+      box-shadow: inset 0 -2px 0 var(--border-strong), 0 6px 12px -4px rgba(0, 0, 0, 0.7);
+    }
+
+    #page-wo table.fids-table tbody td {
+      border-bottom: 1px solid rgba(30, 45, 74, 0.9);
+    }
+
+    /* Small screens: normal page scrolling, table area capped to the viewport */
+    @media (max-width: 760px), (max-height: 520px) {
+      body.wo-fit {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+      }
+      body.wo-fit .app-shell { overflow: visible; }
+      #page-wo .wo-scroll { max-height: 72vh; }
+    }
+
+    .scroll-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .scroll-indicator .si-arrow {
+      display: inline-block;
+      color: var(--cyan);
+      animation: siBob 1.4s ease-in-out infinite;
+    }
+
+    .scroll-indicator.paused .si-arrow {
+      animation: none;
+      color: var(--amber);
+    }
+
+    @keyframes siBob {
+      0%, 100% { transform: translateY(-1px); }
+      50% { transform: translateY(2px); }
+    }
+
+    /* 4. PAGE 3 SPLIT LAYOUT (70% LEFT / 30% RIGHT) */
+    .kpi-split {
+      flex: 1;
+      display: flex;
+      gap: 12px;
+    }
+
+    .kpi-left {
+      width: 70%;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .kpi-right {
+      width: 30%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (max-width: 1024px) {
+      .kpi-split { flex-direction: column; }
+      .kpi-left, .kpi-right { width: 100%; }
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 0.78rem;
+      background: var(--bg-panel-alt);
+      color: var(--text-secondary);
+    }
+
+    .rank-1 {
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #060b16;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.4);
+    }
+
+    .rank-2 {
+      background: linear-gradient(135deg, #f1f5f9, #94a3b8);
+      color: #060b16;
+    }
+
+    .rank-3 {
+      background: linear-gradient(135deg, #d97706, #92400e);
+      color: #fef3c7;
+    }
+
+    .side-panel-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+      flex: 1;
+    }
+
+    .top-performer-card {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(13, 21, 38, 0.96));
+      border: 1px solid var(--amber-border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .sec-bar-item {
+      margin-bottom: 11px;
+    }
+
+    .sec-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      margin-bottom: 4px;
+    }
+
+    /* 5. FIXED BOTTOM RUNNING TEXT MARQUEE */
+    .fids-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 36px;
+      background: #040811;
+      border-top: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      z-index: 30;
+    }
+
+    .ticker-tag {
+      background: var(--amber);
+      color: #060b16;
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 0.72rem;
+      padding: 0 14px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ticker-viewport {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .ticker-track {
+      display: inline-block;
+      padding-left: 100%;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      animation: marqueeScroll 34s linear infinite;
+    }
+
+    .ticker-viewport:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* 6. SETTINGS MODAL & TOAST */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.86);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 740px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-head {
+      background: var(--bg-void);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.84rem;
+    }
+
+    .modal-foot {
+      background: var(--bg-void);
+      border-top: 1px solid var(--border-subtle);
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      background: var(--bg-void);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 8px 11px;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      outline: none;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--sky);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .btn-primary {
+      background: var(--sky);
+      color: #060b16;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 16px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: var(--bg-panel-alt);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .toast-stack {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      background: #0d1526;
+      border: 1px solid var(--sky-border);
+      color: #e0f2fe;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .toast-item.success { border-color: var(--emerald-border); color: var(--emerald); }
+    .toast-item.warning { border-color: var(--amber-border); color: var(--amber); }
+    .toast-item.error { border-color: var(--rose-border); color: var(--rose); }
+  </style>
+</head>
+<body>
+  <div id="toast-container" class="toast-stack"></div>
+
+  <div class="app-shell">
+    <!-- 1. TOP AIRPORT FIDS HEADER -->
+    <header class="fids-header">
+      <div class="brand-group">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 20a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2-1a2.4 2.4 0 0 1 2-1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2-1a2.4 2.4 0 0 1 2-1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2-1"/>
+            <path d="M4 18l-1-5h18l-2 4"/>
+            <path d="M12 2v7"/>
+            <path d="M8 9h8l1 4H7l1-4z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">STATUS PERBAIKAN &amp; DOCKING ARMADA KAPAL — PT. GALANGAN ALIRAN JAYA</h1>
+          <div class="brand-sub">
+            <span id="sync-badge" class="sync-pill">
+              <span class="pulse-dot"></span>
+              <span id="sync-text">● DEMO DATA (SIAP GOOGLE SHEET)</span>
+            </span>
+            <span id="header-subpage-label">• HALAMAN 1/3 : STATUS WORK ORDER (WO)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Page Airport Switcher Pills -->
+      <nav class="page-nav" aria-label="Navigasi Halaman FIDS">
+        <button type="button" class="page-pill active" data-page="0">1. STATUS WO</button>
+        <button type="button" class="page-pill" data-page="1">2. STATUS DOCKING</button>
+        <button type="button" class="page-pill" data-page="2">3. STATUS KPI</button>
+      </nav>
+
+      <!-- Controls & Live WITA Clock -->
+      <div class="header-right">
+        <div class="control-bar">
+          <button type="button" id="btn-autoplay" class="ctrl-btn" title="Play / Pause Rotasi Otomatis (Spasi)">
+            <span id="autoplay-icon">❚❚</span>
+            <span id="autoplay-label">AUTO</span>
+          </button>
+          <button type="button" id="btn-tv-mode" class="ctrl-btn" title="Mode TV Huruf Besar (T)">Mode TV</button>
+          <button type="button" id="btn-open-settings" class="ctrl-btn sheet-btn" title="Konektor Google Sheet (S)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>
+            </svg>
+            <span>Google Sheet</span>
+          </button>
+          <button type="button" id="btn-fullscreen" class="ctrl-btn" title="Layar Penuh TV (F)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="clock-box">
+          <div class="clock-time"><span id="clock-hms">--:--:--</span> <span style="font-size:0.78rem;color:#38bdf8;">WITA</span></div>
+          <div id="clock-date" class="clock-date">SENIN, 07 DES 2026</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. 5 KPI SUMMARY CARDS + AUTO-CYCLE BAR -->
+    <section class="kpi-grid" aria-label="Ringkasan Status">
+      <div class="kpi-card">
+        <div>
+          <div id="kpi-lbl-1" class="kpi-label">Total WO Aktif</div>
+          <div id="kpi-val-1" class="kpi-val">0</div>
+        </div>
+        <span id="kpi-tag-1" class="kpi-tag">ARMADA</span>
+      </div>
+
+      <div class="kpi-card emerald">
+        <div>
+          <div id="kpi-lbl-2" class="kpi-label">On Progress</div>
+          <div id="kpi-val-2" class="kpi-val">0</div>
+        </div>
+        <span id="kpi-tag-2" class="kpi-tag">DIKERJAKAN</span>
+      </div>
+
+      <div class="kpi-card amber">
+        <div>
+          <div id="kpi-lbl-3" class="kpi-label">Open / Ditugaskan</div>
+          <div id="kpi-val-3" class="kpi-val">0</div>
+        </div>
+        <span id="kpi-tag-3" class="kpi-tag">OPEN</span>
+      </div>
+
+      <div class="kpi-card rose">
+        <div>
+          <div id="kpi-lbl-4" class="kpi-label">Urgent / Prioritas</div>
+          <div id="kpi-val-4" class="kpi-val">0</div>
+        </div>
+        <span id="kpi-tag-4" class="kpi-tag">URGENT</span>
+      </div>
+
+      <div class="kpi-card sky">
+        <div>
+          <div id="kpi-lbl-5" class="kpi-label">Close / Selesai</div>
+          <div id="kpi-val-5" class="kpi-val">0</div>
+        </div>
+        <span id="kpi-tag-5" class="kpi-tag">CLOSE</span>
+      </div>
+
+      <div class="cycle-card">
+        <div class="cycle-meta">
+          <span id="cycle-page-text" class="cycle-page">HAL 1 / 3</span>
+          <span id="cycle-sec-text" class="cycle-sec">AUTO 12 DTK</span>
+        </div>
+        <div class="progress-track">
+          <div id="cycle-progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3A. HALAMAN 1 (HAL 1/3) — STATUS WORK ORDER (WO) — 7 KOLOM -->
+    <main id="page-wo" class="board-card">
+      <div class="sub-bar">
+        <div class="filter-group">
+          <button type="button" class="filter-pill active" data-filter="ALL">SEMUA <span id="cnt-all">(0)</span></button>
+          <button type="button" class="filter-pill" data-filter="ON PROGRESS">ON PROGRESS <span id="cnt-prog">(0)</span></button>
+          <button type="button" class="filter-pill" data-filter="OPEN">OPEN <span id="cnt-open">(0)</span></button>
+          <button type="button" class="filter-pill" data-filter="URGENT">URGENT <span id="cnt-urg">(0)</span></button>
+          <button type="button" class="filter-pill" data-filter="CLOSE">CLOSE <span id="cnt-close">(0)</span></button>
+        </div>
+
+        <span id="wo-scroll-indicator" class="scroll-indicator hidden" aria-live="polite">
+          <span class="si-arrow" aria-hidden="true">▼</span>
+          <span id="wo-scroll-text">AUTO-SCROLL</span>
+        </span>
+
+        <div class="search-box">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input id="wo-search-input" class="search-input" type="text" placeholder="Cari Kapal, No. WO, Lokasi, Teknisi..." />
+        </div>
+      </div>
+
+      <div id="wo-scroll" class="table-wrap wo-scroll">
+        <table class="fids-table">
+          <thead>
+            <tr>
+              <th style="width:12%;">NO. WO</th>
+              <th style="width:16%;">ARMADA / KAPAL</th>
+              <th style="width:15%;">LOKASI KAPAL</th>
+              <th style="width:11%;">SECTION</th>
+              <th style="width:24%;">URAIAN PERBAIKAN</th>
+              <th style="width:11%;">TIM TEKNISI</th>
+              <th style="width:11%; text-align:right;">STATUS</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-wo"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- 3B. HALAMAN 2 (HAL 2/3) — STATUS DOCKING ARMADA — 8 KOLOM -->
+    <section id="page-docking" class="board-card hidden">
+      <div class="sub-bar">
+        <div class="sub-title">
+          <span class="pulse-dot" style="color:var(--cyan);"></span>
+          <span>JADWAL &amp; PROGRES DOCKING ARMADA — PT. GALANGAN ALIRAN JAYA</span>
+        </div>
+        <span id="docking-source-tag" class="kpi-tag">SUMBER: DATABASE DOCKING ARMADA</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="fids-table">
+          <thead>
+            <tr>
+              <th style="width:15%;">NAMA KAPAL / ARMADA</th>
+              <th style="width:12%;">JENIS SURVEY / DOCKING</th>
+              <th style="width:13%;">SLIPWAY / LOKASI DOK</th>
+              <th style="width:9%;">TGL NAIK DOK</th>
+              <th style="width:9%;">ESTIMASI SELESAI</th>
+              <th style="width:20%;">PEKERJAAN UTAMA DOCKING</th>
+              <th style="width:11%;">PROGRESS DOCK</th>
+              <th style="width:11%; text-align:right;">STATUS DOCKING</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-docking"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3C. HALAMAN 3 (HAL 3/3) — STATUS KPI TEKNISI & WORKSHOP (70% LEFT / 30% RIGHT) -->
+    <section id="page-kpi" class="kpi-split hidden">
+      <div class="kpi-left">
+        <div class="sub-bar">
+          <div class="sub-title">
+            <span class="pulse-dot" style="color:var(--amber);"></span>
+            <span>PERINGKAT &amp; SKOR KPI TEKNISI GALANGAN</span>
+          </div>
+          <span id="kpi-source-tag" class="kpi-tag">SUMBER: AGREGASI TIM TEKNISI WO</span>
+        </div>
+        <div class="table-wrap">
+          <table class="fids-table">
+            <thead>
+              <tr>
+                <th style="width:8%;">RANK</th>
+                <th style="width:22%;">NAMA TEKNISI</th>
+                <th style="width:15%;">SECTION</th>
+                <th style="width:10%; text-align:center;">TOTAL WO</th>
+                <th style="width:10%; text-align:center;">SELESAI</th>
+                <th style="width:12%; text-align:center;">ON-TIME</th>
+                <th style="width:23%; text-align:right;">SKOR KPI &amp; GRADE</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-kpi"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="kpi-right">
+        <div class="top-performer-card">
+          <div style="font-family:var(--font-mono);font-size:0.68rem;font-weight:800;color:var(--amber);letter-spacing:0.06em;">
+            ★ TOP PERFORMER TEKNISI
+          </div>
+          <div id="top-tech-name" style="font-size:1.15rem;font-weight:800;color:#fff;margin-top:4px;">-</div>
+          <div id="top-tech-meta" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-secondary);margin-top:2px;">-</div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:1px solid rgba(251,191,36,0.25);">
+            <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);">SKOR KPI TERTINGGI</span>
+            <span id="top-tech-score" style="font-family:var(--font-mono);font-size:1.45rem;font-weight:900;color:var(--amber);">0.0</span>
+          </div>
+        </div>
+
+        <div class="side-panel-card">
+          <div style="font-family:var(--font-mono);font-size:0.74rem;font-weight:800;color:var(--text-primary);margin-bottom:10px;letter-spacing:0.04em;">
+            PERFORMA SECTION / WORKSHOP
+          </div>
+          <div id="section-bars-container"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 5. FIXED BOTTOM TICKER (RUNNING TEXT) -->
+  <footer class="fids-footer">
+    <div class="ticker-tag">INFO GALANGAN &amp; K3</div>
+    <div class="ticker-viewport">
+      <div id="ticker-text" class="ticker-track">
+        UTAMAKAN KESELAMATAN &amp; KESEHATAN KERJA (K3) — GUNAKAN APD LENGKAP DI AREA SLIPWAY, JETTY &amp; WORKSHOP • PT. GALANGAN ALIRAN JAYA BALIKPAPAN • DATA DIPERBARUI OTOMATIS DARI DATABASE GOOGLE SHEETS • TEKAN [1] WO • [2] DOCKING • [3] KPI • [SPASI] PAUSE/PLAY • [T] MODE TV • [S] PENGATURAN SHEET
+      </div>
+    </div>
+  </footer>
+
+  <!-- 6. GOOGLE SHEETS DATABASE CONNECTOR MODAL -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div id="modal-heading" style="font-weight:800;font-size:0.95rem;color:#fff;">
+          Konektor Database Google Sheets &amp; Pengaturan Layar FIDS
+        </div>
+        <button type="button" id="btn-close-modal" class="btn-secondary" style="padding:4px 10px;">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div style="background:rgba(56,189,248,0.08);border:1px solid var(--sky-border);border-radius:10px;padding:10px 12px;font-size:0.78rem;color:#e0f2fe;line-height:1.45;">
+          <strong>Panduan Koneksi:</strong> Buka Google Sheet Anda &rarr; klik <strong>Bagikan (Share)</strong> &rarr; ubah akses umum menjadi <strong>"Siapa saja yang memiliki link dapat melihat (Viewer)"</strong> &rarr; tempel tautan browser (mendukung parameter <code>#gid=</code> untuk tab berbeda) di bawah ini.
+        </div>
+
+        <div>
+          <label class="form-label" for="inp-url-wo">1. URL Google Sheet — Database Work Order (WO) [Wajib untuk Live Sync]</label>
+          <input id="inp-url-wo" class="form-input" type="url" placeholder="https://docs.google.com/spreadsheets/d/.../edit#gid=0" />
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="inp-loc-col">Pemetaan Manual Kolom Lokasi Kapal (Opsional)</label>
+            <input id="inp-loc-col" class="form-input" list="detected-headers-list" placeholder="Otomatis (mis. Lokasi Pekerjaan / Lokasi Kapal)" />
+            <datalist id="detected-headers-list"></datalist>
+          </div>
+          <div>
+            <label class="form-label" for="inp-cycle-sec">Durasi Rotasi Halaman Otomatis</label>
+            <select id="inp-cycle-sec" class="form-select">
+              <option value="8">8 Detik / Halaman</option>
+              <option value="10">10 Detik / Halaman</option>
+              <option value="12" selected>12 Detik / Halaman (Standar)</option>
+              <option value="15">15 Detik / Halaman</option>
+              <option value="20">20 Detik / Halaman</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="inp-url-dock">2. URL Google Sheet — Status Docking (Opsional)</label>
+            <input id="inp-url-dock" class="form-input" type="url" placeholder="Kosongkan untuk auto-filter Docking dari Sheet 1" />
+          </div>
+          <div>
+            <label class="form-label" for="inp-url-kpi">3. URL Google Sheet — KPI Teknisi (Opsional)</label>
+            <input id="inp-url-kpi" class="form-input" type="url" placeholder="Kosongkan untuk kalkulasi otomatis dari Sheet 1" />
+          </div>
+        </div>
+
+        <div>
+          <label class="form-label" for="inp-ticker">Pesan Running Text (Footer Informasi Publik &amp; K3)</label>
+          <textarea id="inp-ticker" class="form-textarea" rows="2"></textarea>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" id="btn-reset-demo" class="btn-secondary">Muat Data Demo</button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="btn-cancel-modal" class="btn-secondary">Batal</button>
+          <button type="button" id="btn-save-settings" class="btn-primary">Simpan &amp; Hubungkan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         1. DEFAULT MARITIME DATA (PT. GALANGAN ALIRAN JAYA — BALIKPAPAN)
+         ======================================================================== */
+      var DEMO_WO = [
+        {
+          noWo: "804/CPL-OPR/XII/26",
+          kapal: "SPOB ROYAL REY 3001",
+          lokasi: "JETTY 01",
+          section: "Electric",
+          uraian: "Perbaikan Panel Utama Generator & Instalasi Lampu Navigasi Deck",
+          teknisi: "Ahmad Fauzi, Hendra Wijaya",
+          status: "ON PROGRESS",
+          prioritas: "NORMAL"
+        },
+        {
+          noWo: "1097/CPL-OPR/XII/26",
+          kapal: "TB EQUATOR 15",
+          lokasi: "GALANGAN ALIRAN JAYA",
+          section: "Pendingin",
+          uraian: "Overhaul Kompresor AC Central Anjungan & Pengisian Freon R407C",
+          teknisi: "Rizky Pratama",
+          status: "URGENT",
+          prioritas: "URGENT"
+        },
+        {
+          noWo: "259/CPL-OPR/XII/26",
+          kapal: "CAKRA 8",
+          lokasi: "WS 01",
+          section: "Construction",
+          uraian: "Replating Pelat Lambung Kiri Frame 24-32 & Pengelasan Railing",
+          teknisi: "Bambang Sutrisno, Dedi Kurniawan",
+          status: "ON PROGRESS",
+          prioritas: "NORMAL"
+        },
+        {
+          noWo: "812/CPL-OPR/XII/26",
+          kapal: "SPOB CINTIANA PRATAMA",
+          lokasi: "SPOB ROYAL REY 3001",
+          section: "Instrument",
+          uraian: "Kalibrasi High Level Alarm Tangki Kargo & Pressure Gauge Manifold",
+          teknisi: "Fajar Nugroho",
+          status: "OPEN",
+          prioritas: "NORMAL"
+        },
+        {
+          noWo: "915/CPL-OPR/XII/26",
+          kapal: "MT BARONGKO",
+          lokasi: "JETTY 02",
+          section: "Docking",
+          uraian: "Pembersihan Sea Chest, Penggantian Zinc Anode & Pemeriksaan Rudder",
+          teknisi: "Slamet Riyadi, Agus Salim",
+          status: "ON PROGRESS",
+          prioritas: "URGENT"
+        },
+        {
+          noWo: "640/CPL-OPR/XII/26",
+          kapal: "LCT ANTASENA",
+          lokasi: "BALIKPAPAN",
+          section: "Construction",
+          uraian: "Perbaikan Engsel Ramp Door Haluan & Penggantian Wire Sling",
+          teknisi: "Dedi Kurniawan, Budi Santoso",
+          status: "DITUGASKAN",
+          prioritas: "NORMAL"
+        },
+        {
+          noWo: "733/CPL-OPR/XII/26",
+          kapal: "SPOB PERKASA",
+          lokasi: "WS 02",
+          section: "Interior",
+          uraian: "Renovasi Plafon Kabin Crew, Lantai Vinyl Messroom & Pintu Kedap",
+          teknisi: "Eko Prasetyo",
+          status: "CLOSE",
+          prioritas: "NORMAL"
+        },
+        {
+          noWo: "845/CPL-OPR/XII/26",
+          kapal: "TB BORNEO JAYA 09",
+          lokasi: "GALANGAN ALIRAN JAYA",
+          section: "Electric",
+          uraian: "Rewinding Motor Pompa Ballast 15 kW & Pengecekan Megger Test",
+          teknisi: "Ahmad Fauzi",
+          status: "ON PROGRESS",
+          prioritas: "NORMAL"
+        }
+      ];
+
+      var DEMO_DOCKING = [
+        {
+          kapal: "CAKRA 8",
+          jenis: "Special Survey 5 Tahun",
+          slipway: "SLIPWAY 01 (AIRBAG)",
+          tglNaik: "24 NOV 2026",
+          estSelesai: "14 DES 2026",
+          pekerjaan: "Replating Pelat Lambung, Sandblasting Full Hull & Painting Anti-Fouling",
+          progress: 78,
+          status: "ON DOCK"
+        },
+        {
+          kapal: "MT BARONGKO",
+          jenis: "Annual Survey & Tailshaft",
+          slipway: "SLIPWAY 02 (GRAVING)",
+          tglNaik: "28 NOV 2026",
+          estSelesai: "16 DES 2026",
+          pekerjaan: "Cabut Tailshaft, Penggantian Stern Tube Seal & Overhaul Sea Valve",
+          progress: 62,
+          status: "ON DOCK"
+        },
+        {
+          kapal: "SPOB ROYAL REY 3001",
+          jenis: "Intermediate Survey",
+          slipway: "JETTY 01 (AFLOAT)",
+          tglNaik: "01 DES 2026",
+          estSelesai: "10 DES 2026",
+          pekerjaan: "Pengujian Kekedapan Tangki Kargo, Kalibrasi Sistem & Sea Trial",
+          progress: 92,
+          status: "FINISHING / SEA TRIAL"
+        },
+        {
+          kapal: "TB EQUATOR 15",
+          jenis: "Emergency Repair",
+          slipway: "SLIPWAY 03",
+          tglNaik: "05 DES 2026",
+          estSelesai: "12 DES 2026",
+          pekerjaan: "Perbaikan Propeller Kanan Bengkok & Alignment Gearbox",
+          progress: 45,
+          status: "ON DOCK"
+        },
+        {
+          kapal: "LCT ANTASENA",
+          jenis: "Annual Survey",
+          slipway: "ANTRIAN SLIPWAY 01",
+          tglNaik: "15 DES 2026",
+          estSelesai: "28 DES 2026",
+          pekerjaan: "Persiapan Material Pelat Ramp Door, Zinc Anode & Cat Marine",
+          progress: 15,
+          status: "JADWAL NAIK DOK"
+        },
+        {
+          kapal: "SPOB PERKASA",
+          jenis: "Annual Survey",
+          slipway: "UNDOCKED (JETTY 02)",
+          tglNaik: "12 NOV 2026",
+          estSelesai: "04 DES 2026",
+          pekerjaan: "Seluruh Item Class BKI Selesai & Sertifikat Laik Laut Terbit",
+          progress: 100,
+          status: "SELESAI / UNDOCKED"
+        }
+      ];
+
+      var DEFAULT_TICKER =
+        "UTAMAKAN KESELAMATAN & KESEHATAN KERJA (K3) — GUNAKAN APD LENGKAP DI AREA SLIPWAY, JETTY & WORKSHOP • PT. GALANGAN ALIRAN JAYA BALIKPAPAN • DATA DIPERBARUI OTOMATIS DARI DATABASE GOOGLE SHEETS • TEKAN [1] WO • [2] DOCKING • [3] KPI • [SPASI] PAUSE/PLAY • [T] MODE TV • [S] PENGATURAN SHEET";
+
+      /* ========================================================================
+         2. APPLICATION STATE & STORAGE
+         ======================================================================== */
+      var STORAGE_KEY = "fids_gaj_config_v4";
+      var state = {
+        currentPage: 0, // 0 = WO, 1 = Docking, 2 = KPI
+        autoPlay: true,
+        cycleDurationSec: 12,
+        elapsedMs: 0,
+        woFilter: "ALL",
+        woSearch: "",
+        tvMode: false,
+        woList: DEMO_WO.slice(),
+        dockingList: DEMO_DOCKING.slice(),
+        kpiList: [],
+        detectedHeaders: [],
+        customDockingLoaded: false,
+        customKpiLoaded: false,
+        config: {
+          urlWo: "",
+          urlDock: "",
+          urlKpi: "",
+          locColumn: "",
+          cycleSec: 12,
+          ticker: DEFAULT_TICKER
+        }
+      };
+
+      function loadConfig() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var saved = JSON.parse(raw);
+            if (saved && typeof saved === "object") {
+              state.config.urlWo = saved.urlWo || "";
+              state.config.urlDock = saved.urlDock || "";
+              state.config.urlKpi = saved.urlKpi || "";
+              state.config.locColumn = saved.locColumn || "";
+              state.config.cycleSec = Number(saved.cycleSec) || 12;
+              state.config.ticker = saved.ticker || DEFAULT_TICKER;
+              state.cycleDurationSec = state.config.cycleSec;
+            }
+          }
+        } catch (e) {
+          /* Ignore storage restrictions */
+        }
+      }
+
+      function saveConfig() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.config));
+        } catch (e) {
+          /* Ignore storage restrictions */
+        }
+      }
+
+      /* ========================================================================
+         3. UTILITIES (HTML ESCAPE, TOAST, WITA LIVE CLOCK)
+         ======================================================================== */
+      function esc(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function showToast(msg, type) {
+        var box = document.getElementById("toast-container");
+        if (!box) return;
+        var el = document.createElement("div");
+        el.className = "toast-item " + (type || "");
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3500);
+      }
+
+      function updateWitaClock() {
+        var now = new Date();
+        // Convert to UTC+8 (WITA) reliably across any client timezone
+        var utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+        var wita = new Date(utcMs + 8 * 3600000);
+
+        var hh = String(wita.getHours()).padStart(2, "0");
+        var mm = String(wita.getMinutes()).padStart(2, "0");
+        var ss = String(wita.getSeconds()).padStart(2, "0");
+
+        var days = ["MINGGU", "SENIN", "SELASA", "RABU", "KAMIS", "JUMAT", "SABTU"];
+        var months = ["JAN", "FEB", "MAR", "APR", "MEI", "JUN", "JUL", "AGU", "SEP", "OKT", "NOV", "DES"];
+
+        var dayName = days[wita.getDay()];
+        var dd = String(wita.getDate()).padStart(2, "0");
+        var monName = months[wita.getMonth()];
+        var yyyy = wita.getFullYear();
+
+        var hmsEl = document.getElementById("clock-hms");
+        var dateEl = document.getElementById("clock-date");
+        if (hmsEl) hmsEl.textContent = hh + ":" + mm + ":" + ss;
+        if (dateEl) dateEl.textContent = dayName + ", " + dd + " " + monName + " " + yyyy;
+      }
+
+      /* ========================================================================
+         4. STATUS NORMALIZATION & KPI AGGREGATION
+         ======================================================================== */
+      function normalizeWoCategory(rawStatus, rawPriority) {
+        var st = String(rawStatus || "").toUpperCase().trim();
+        var pr = String(rawPriority || "").toUpperCase().trim();
+        if (st.indexOf("CLOSE") !== -1 || st.indexOf("SELESAI") !== -1 || st.indexOf("DONE") !== -1) {
+          return "CLOSE";
+        }
+        if (
+          st.indexOf("URGENT") !== -1 ||
+          st.indexOf("TUNDA") !== -1 ||
+          st.indexOf("PENDING") !== -1 ||
+          st.indexOf("HOLD") !== -1 ||
+          pr.indexOf("URGENT") !== -1 ||
+          pr.indexOf("HIGH") !== -1 ||
+          pr.indexOf("TINGGI") !== -1
+        ) {
+          return "URGENT";
+        }
+        if (st.indexOf("PROGRESS") !== -1 || st.indexOf("KERJA") !== -1 || st.indexOf("PROSES") !== -1) {
+          return "ON PROGRESS";
+        }
+        return "OPEN";
+      }
+
+      function computeTechnicianKpiFromWo(woRows) {
+        var map = {};
+        woRows.forEach(function (row) {
+          var rawTech = String(row.teknisi || "").trim();
+          if (!rawTech || rawTech === "-") return;
+          var parts = rawTech.split(/[,;/]+/);
+          var cat = normalizeWoCategory(row.status, row.prioritas);
+
+          parts.forEach(function (nameRaw) {
+            var name = nameRaw.trim();
+            if (!name) return;
+            if (!map[name]) {
+              map[name] = {
+                nama: name,
+                section: row.section || "Workshop",
+                totalWo: 0,
+                selesai: 0,
+                aktif: 0
+              };
+            }
+            map[name].totalWo += 1;
+            if (cat === "CLOSE") {
+              map[name].selesai += 1;
+            } else {
+              map[name].aktif += 1;
+            }
+          });
+        });
+
+        var list = Object.keys(map).map(function (k) {
+          var item = map[k];
+          var compRate = item.totalWo > 0 ? Math.round((item.selesai / item.totalWo) * 100) : 0;
+          // Balanced shipyard KPI formula (base workload + completion + on-time efficiency)
+          var onTimeRate = Math.min(100, Math.max(78, 82 + item.selesai * 4 + item.totalWo * 2));
+          var skor = Math.min(99.5, Number((68 + item.selesai * 7.5 + item.aktif * 4.5 + compRate * 0.12).toFixed(1)));
+          return {
+            nama: item.nama,
+            section: item.section,
+            totalWo: item.totalWo,
+            selesai: item.selesai,
+            onTime: onTimeRate,
+            skor: skor
+          };
+        });
+
+        list.sort(function (a, b) {
+          return b.skor - a.skor || b.selesai - a.selesai || b.totalWo - a.totalWo;
+        });
+        return list;
+      }
+
+      function deriveDockingFromWo(woRows) {
+        var filtered = woRows.filter(function (r) {
+          var s = (r.section + " " + r.uraian + " " + r.lokasi).toUpperCase();
+          return s.indexOf("DOCK") !== -1 || s.indexOf("SLIPWAY") !== -1 || s.indexOf("SURVEY") !== -1 || s.indexOf("HULL") !== -1;
+        });
+
+        if (filtered.length === 0) {
+          return DEMO_DOCKING.slice();
+        }
+
+        return filtered.map(function (r) {
+          var cat = normalizeWoCategory(r.status, r.prioritas);
+          var prog = cat === "CLOSE" ? 100 : cat === "ON PROGRESS" ? 65 : cat === "URGENT" ? 40 : 20;
+          var stDock =
+            cat === "CLOSE"
+              ? "SELESAI / UNDOCKED"
+              : cat === "ON PROGRESS"
+              ? "ON DOCK"
+              : cat === "URGENT"
+              ? "FINISHING / SEA TRIAL"
+              : "JADWAL NAIK DOK";
+          return {
+            kapal: r.kapal,
+            jenis: r.section || "Repair / Survey",
+            slipway: r.lokasi || "GALANGAN ALIRAN JAYA",
+            tglNaik: "AKTIF",
+            estSelesai: "SESUAI JADWAL",
+            pekerjaan: r.uraian,
+            progress: prog,
+            status: stDock
+          };
+        });
+      }
+
+      /* ========================================================================
+         5. RENDERING ENGINE (KPI CARDS + 3 PAGES)
+         ======================================================================== */
+      function updateKpiStrip() {
+        var p = state.currentPage;
+
+        if (p === 0) {
+          // Page 1: WO Summary
+          var total = state.woList.length;
+          var prog = 0, open = 0, urg = 0, close = 0;
+          state.woList.forEach(function (r) {
+            var c = normalizeWoCategory(r.status, r.prioritas);
+            if (c === "ON PROGRESS") prog++;
+            else if (c === "OPEN") open++;
+            else if (c === "URGENT") urg++;
+            else if (c === "CLOSE") close++;
+          });
+
+          setKpiCard(1, "Total WO Aktif", total, "ARMADA");
+          setKpiCard(2, "On Progress", prog, "DIKERJAKAN");
+          setKpiCard(3, "Open / Ditugaskan", open, "OPEN");
+          setKpiCard(4, "Urgent / Prioritas", urg, "URGENT");
+          setKpiCard(5, "Close / Selesai", close, "CLOSE");
+
+          document.getElementById("cnt-all").textContent = "(" + total + ")";
+          document.getElementById("cnt-prog").textContent = "(" + prog + ")";
+          document.getElementById("cnt-open").textContent = "(" + open + ")";
+          document.getElementById("cnt-urg").textContent = "(" + urg + ")";
+          document.getElementById("cnt-close").textContent = "(" + close + ")";
+        } else if (p === 1) {
+          // Page 2: Docking Summary
+          var dTotal = state.dockingList.length;
+          var onDock = 0, seaTrial = 0, jadwal = 0, undocked = 0;
+          state.dockingList.forEach(function (d) {
+            var s = String(d.status || "").toUpperCase();
+            if (s.indexOf("SELESAI") !== -1 || s.indexOf("UNDOCK") !== -1 || d.progress >= 100) undocked++;
+            else if (s.indexOf("FINISH") !== -1 || s.indexOf("TRIAL") !== -1) seaTrial++;
+            else if (s.indexOf("JADWAL") !== -1 || s.indexOf("ANTRI") !== -1) jadwal++;
+            else onDock++;
+          });
+
+          setKpiCard(1, "Total Kapal Docking", dTotal, "UNIT");
+          setKpiCard(2, "On Dock", onDock, "SLIPWAY");
+          setKpiCard(3, "Finishing / Sea Trial", seaTrial, "TRIAL");
+          setKpiCard(4, "Jadwal Naik Dok", jadwal, "ANTRIAN");
+          setKpiCard(5, "Selesai / Undocked", undocked, "SELESAI");
+        } else {
+          // Page 3: KPI Teknisi & Workshop Summary
+          var kList = state.kpiList.length ? state.kpiList : computeTechnicianKpiFromWo(state.woList);
+          var avgScore = 0;
+          var sumWo = 0;
+          var sumDone = 0;
+          var sumOnTime = 0;
+          kList.forEach(function (k) {
+            avgScore += k.skor;
+            sumWo += k.totalWo;
+            sumDone += k.selesai;
+            sumOnTime += k.onTime;
+          });
+          var avgKpi = kList.length ? (avgScore / kList.length).toFixed(1) : "0.0";
+          var compPct = sumWo > 0 ? Math.round((sumDone / sumWo) * 100) + "%" : "0%";
+          var onTimePct = kList.length ? Math.round(sumOnTime / kList.length) + "%" : "0%";
+          var topSec = kList.length ? kList[0].section : "-";
+
+          setKpiCard(1, "Rata-Rata Skor KPI", avgKpi, "SKOR");
+          setKpiCard(2, "Tingkat Penyelesaian", compPct, "SELESAI");
+          setKpiCard(3, "Ketepatan Waktu", onTimePct, "ON-TIME");
+          setKpiCard(4, "Total Teknisi Aktif", kList.length, "PERSONEL");
+          setKpiCard(5, "Top Section", topSec, "WORKSHOP");
+        }
+      }
+
+      function setKpiCard(idx, label, val, tag) {
+        var lEl = document.getElementById("kpi-lbl-" + idx);
+        var vEl = document.getElementById("kpi-val-" + idx);
+        var tEl = document.getElementById("kpi-tag-" + idx);
+        if (lEl) lEl.textContent = label;
+        if (vEl) vEl.textContent = val;
+        if (tEl) tEl.textContent = tag;
+      }
+
+      function renderWoTable() {
+        var tbody = document.getElementById("tbody-wo");
+        if (!tbody) return;
+        var q = state.woSearch.toLowerCase().trim();
+
+        var filtered = state.woList.filter(function (row) {
+          var cat = normalizeWoCategory(row.status, row.prioritas);
+          if (state.woFilter !== "ALL" && cat !== state.woFilter) return false;
+          if (!q) return true;
+          var hay = (row.noWo + " " + row.kapal + " " + row.lokasi + " " + row.section + " " + row.uraian + " " + row.teknisi).toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        if (filtered.length === 0) {
+          tbody.innerHTML =
+            '<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--text-muted);font-family:var(--font-mono);">Tidak ada data Work Order yang sesuai dengan filter saat ini.</td></tr>';
+          return;
+        }
+
+        var html = "";
+        filtered.forEach(function (r, idx) {
+          var cat = normalizeWoCategory(r.status, r.prioritas);
+          var badgeClass =
+            cat === "ON PROGRESS"
+              ? "st-progress"
+              : cat === "URGENT"
+              ? "st-urgent"
+              : cat === "CLOSE"
+              ? "st-close"
+              : "st-open";
+          var displayStatus = String(r.status || cat).toUpperCase();
+          var isUrgent = cat === "URGENT";
+
+          html +=
+            '<tr class="' + (isUrgent ? "urgent-row" : "") + '" style="animation-delay:' + idx * 0.03 + 's">' +
+            '<td><div class="wo-code">' + esc(r.noWo) + "</div>" + (isUrgent ? '<span class="urgent-mini">PRIORITAS TINGGI</span>' : "") + "</td>" +
+            '<td><div class="vessel-name">' + esc(r.kapal) + "</div></td>" +
+            '<td><span class="loc-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>' + esc(r.lokasi || "GALANGAN ALIRAN JAYA") + "</span></td>" +
+            '<td><span class="sec-badge">' + esc(r.section || "-") + "</span></td>" +
+            '<td><div class="uraian-text">' + esc(r.uraian) + "</div></td>" +
+            '<td><div class="tech-text">' + esc(r.teknisi || "-") + "</div></td>" +
+            '<td style="text-align:right;"><span class="status-badge ' + badgeClass + '"><span class="st-dot"></span>' + esc(displayStatus) + "</span></td>" +
+            "</tr>";
+        });
+
+        tbody.innerHTML = html;
+      }
+
+      function renderDockingTable() {
+        var tbody = document.getElementById("tbody-docking");
+        if (!tbody) return;
+        var list = state.dockingList;
+
+        var html = "";
+        list.forEach(function (d, idx) {
+          var pct = Math.max(0, Math.min(100, Number(d.progress) || 0));
+          var stUp = String(d.status || "").toUpperCase();
+          var badgeClass = "st-progress";
+          var barColor = "var(--emerald)";
+          if (stUp.indexOf("SELESAI") !== -1 || stUp.indexOf("UNDOCK") !== -1 || pct >= 100) {
+            badgeClass = "st-close";
+            barColor = "var(--sky)";
+          } else if (stUp.indexOf("JADWAL") !== -1 || stUp.indexOf("ANTRI") !== -1) {
+            badgeClass = "st-open";
+            barColor = "var(--amber)";
+          } else if (stUp.indexOf("EMERGENCY") !== -1 || stUp.indexOf("URGENT") !== -1) {
+            badgeClass = "st-urgent";
+            barColor = "var(--rose)";
+          }
+
+          html +=
+            '<tr style="animation-delay:' + idx * 0.03 + 's">' +
+            '<td><div class="vessel-name">' + esc(d.kapal) + "</div></td>" +
+            '<td><span class="sec-badge">' + esc(d.jenis) + "</span></td>" +
+            '<td><span class="loc-badge">' + esc(d.slipway) + "</span></td>" +
+            '<td class="font-mono" style="font-size:0.78rem;color:var(--text-secondary);">' + esc(d.tglNaik) + "</td>" +
+            '<td class="font-mono" style="font-size:0.78rem;color:var(--amber);font-weight:700;">' + esc(d.estSelesai) + "</td>" +
+            '<td><div class="uraian-text">' + esc(d.pekerjaan) + "</div></td>" +
+            '<td><div class="dock-prog-wrap"><div class="dock-prog-pct" style="color:' + barColor + ';">' + pct + '%</div><div class="dock-prog-bar"><div class="dock-prog-fill" style="width:' + pct + "%;background:" + barColor + ';"></div></div></div></td>' +
+            '<td style="text-align:right;"><span class="status-badge ' + badgeClass + '"><span class="st-dot"></span>' + esc(stUp) + "</span></td>" +
+            "</tr>";
+        });
+
+        tbody.innerHTML = html;
+      }
+
+      function renderKpiBoard() {
+        var list = state.kpiList.length ? state.kpiList : computeTechnicianKpiFromWo(state.woList);
+        state.kpiList = list;
+
+        var tbody = document.getElementById("tbody-kpi");
+        if (tbody) {
+          var html = "";
+          list.forEach(function (t, i) {
+            var rank = i + 1;
+            var rankCls = rank === 1 ? "rank-1" : rank === 2 ? "rank-2" : rank === 3 ? "rank-3" : "";
+            var grade = t.skor >= 90 ? "A (SANGAT BAIK)" : t.skor >= 80 ? "B (BAIK)" : "C (CUKUP)";
+            var badgeCls = t.skor >= 90 ? "st-progress" : t.skor >= 80 ? "st-close" : "st-open";
+
+            html +=
+              '<tr style="animation-delay:' + i * 0.03 + 's">' +
+              '<td><span class="rank-badge ' + rankCls + '">#' + rank + "</span></td>" +
+              '<td><div style="font-weight:800;color:#fff;">' + esc(t.nama) + "</div></td>" +
+              '<td><span class="sec-badge">' + esc(t.section) + "</span></td>" +
+              '<td class="font-mono" style="text-align:center;font-weight:800;">' + t.totalWo + "</td>" +
+              '<td class="font-mono" style="text-align:center;font-weight:800;color:var(--emerald);">' + t.selesai + "</td>" +
+              '<td class="font-mono" style="text-align:center;font-weight:700;color:var(--sky);">' + t.onTime + "%</td>" +
+              '<td style="text-align:right;"><span class="status-badge ' + badgeCls + '">' + t.skor.toFixed(1) + " • " + grade + "</span></td>" +
+              "</tr>";
+          });
+          tbody.innerHTML = html;
+        }
+
+        // Top Performer Card
+        if (list.length > 0) {
+          var top = list[0];
+          document.getElementById("top-tech-name").textContent = top.nama;
+          document.getElementById("top-tech-meta").textContent =
+            "SECTION " + String(top.section).toUpperCase() + " • " + top.selesai + "/" + top.totalWo + " WO SELESAI";
+          document.getElementById("top-tech-score").textContent = top.skor.toFixed(1);
+        }
+
+        // Section / Workshop Performance Bars
+        var sections = ["Construction", "Electric", "Pendingin", "Instrument", "Interior", "Docking"];
+        var secContainer = document.getElementById("section-bars-container");
+        if (secContainer) {
+          var barHtml = "";
+          sections.forEach(function (secName) {
+            var matching = state.woList.filter(function (w) {
+              return String(w.section || "").toLowerCase().indexOf(secName.toLowerCase()) !== -1;
+            });
+            var totalSec = matching.length;
+            var doneSec = matching.filter(function (w) {
+              var c = normalizeWoCategory(w.status, w.prioritas);
+              return c === "CLOSE" || c === "ON PROGRESS";
+            }).length;
+            var pct = totalSec > 0 ? Math.round((doneSec / totalSec) * 100) : 85;
+            var color = pct >= 85 ? "var(--emerald)" : pct >= 65 ? "var(--sky)" : "var(--amber)";
+
+            barHtml +=
+              '<div class="sec-bar-item">' +
+              '<div class="sec-bar-head"><span style="font-weight:700;color:var(--text-primary);">' + esc(secName) + '</span><span style="font-weight:800;color:' + color + ';">' + pct + "% (" + totalSec + " WO)</span></div>" +
+              '<div class="progress-track"><div style="height:100%;width:' + pct + "%;background:" + color + ';border-radius:999px;"></div></div>' +
+              "</div>";
+          });
+          secContainer.innerHTML = barHtml;
+        }
+      }
+
+      function switchPage(pageIndex) {
+        state.currentPage = pageIndex;
+        state.elapsedMs = 0;
+
+        var pWo = document.getElementById("page-wo");
+        var pDock = document.getElementById("page-docking");
+        var pKpi = document.getElementById("page-kpi");
+
+        pWo.classList.toggle("hidden", pageIndex !== 0);
+        pDock.classList.toggle("hidden", pageIndex !== 1);
+        pKpi.classList.toggle("hidden", pageIndex !== 2);
+
+        var pills = document.querySelectorAll(".page-pill");
+        pills.forEach(function (btn) {
+          btn.classList.toggle("active", Number(btn.getAttribute("data-page")) === pageIndex);
+        });
+
+        var labels = [
+          "• HALAMAN 1/3 : STATUS WORK ORDER (WO)",
+          "• HALAMAN 2/3 : STATUS DOCKING ARMADA",
+          "• HALAMAN 3/3 : STATUS KPI TEKNISI & WORKSHOP"
+        ];
+        document.getElementById("header-subpage-label").textContent = labels[pageIndex];
+        document.getElementById("cycle-page-text").textContent = "HAL " + (pageIndex + 1) + " / 3";
+
+        document.body.classList.toggle("wo-fit", pageIndex === 0);
+        var ws = document.getElementById("wo-scroll");
+        if (ws) ws.scrollTop = 0;
+        woScrollPos = 0;
+        woScrollHold = 1500;
+
+        updateKpiStrip();
+        if (pageIndex === 0) renderWoTable();
+        else if (pageIndex === 1) renderDockingTable();
+        else renderKpiBoard();
+      }
+
+      /* Smooth vertical auto-scroll for page 1 (Status WO) */
+      var woScrollPos = 0, woScrollHold = 1500, woHover = false;
+      function startWoAutoScroll() {
+        var el = document.getElementById("wo-scroll");
+        var ind = document.getElementById("wo-scroll-indicator");
+        var txt = document.getElementById("wo-scroll-text");
+        if (!el) return;
+        el.addEventListener("mouseenter", function () { woHover = true; });
+        el.addEventListener("mouseleave", function () { woHover = false; woScrollPos = el.scrollTop; });
+        el.addEventListener("wheel", function () { woScrollHold = 3000; setTimeout(function () { woScrollPos = el.scrollTop; }, 50); }, { passive: true });
+        var last = performance.now();
+        function frame(now) {
+          var dt = Math.min(100, now - last);
+          last = now;
+          var max = el.scrollHeight - el.clientHeight;
+          var active = state.currentPage === 0 && max > 4;
+          if (ind) ind.classList.toggle("hidden", !active);
+          if (active) {
+            var paused = !state.autoPlay || woHover;
+            if (ind) ind.classList.toggle("paused", paused);
+            if (txt) txt.textContent = paused ? "SCROLL DIJEDA" : "AUTO-SCROLL";
+            if (!paused) {
+              if (woScrollHold > 0) {
+                woScrollHold -= dt;
+              } else if (woScrollPos >= max) {
+                woScrollPos = 0;
+                el.scrollTop = 0;
+                woScrollHold = 2000;
+              } else {
+                woScrollPos = Math.min(max, woScrollPos + dt * 0.03);
+                el.scrollTop = woScrollPos;
+                if (woScrollPos >= max) woScrollHold = 2500;
+              }
+              // keep page 1 visible until the table has been fully scrolled
+              if (woScrollPos < max) state.elapsedMs = Math.min(state.elapsedMs, state.cycleDurationSec * 1000 - 200);
+            }
+          }
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+
+      /* ========================================================================
+         6. GOOGLE SHEETS CONNECTOR (JSONP GVIZ + CSV FALLBACK, SUPPORTS #gid=)
+         ======================================================================== */
+      function extractSheetInfo(rawUrl) {
+        var url = String(rawUrl || "").trim();
+        if (/\/spreadsheets\/d\/e\//.test(url)) {
+          // Link "Publikasikan ke web" (2PACX-...) tidak didukung oleh endpoint gviz
+          return { invalid: true, reason: "Link 'Publikasikan ke web' (/d/e/2PACX-...) tidak didukung. Gunakan link dari tombol Bagikan / address bar browser (format /spreadsheets/d/<ID>/edit#gid=...)." };
+        }
+        var idMatch = url.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+        if (!idMatch) {
+          return url ? { invalid: true, reason: "URL bukan link Google Sheet yang valid (harus berisi /spreadsheets/d/<ID>)." } : null;
+        }
+        var gidMatch = url.match(/[#&?]gid=([0-9]+)/);
+        return {
+          id: idMatch[1],
+          gid: gidMatch ? gidMatch[1] : "0"
+        };
+      }
+
+      var HEADER_KEYWORDS = [
+        "dokumen", "wo", "work order", "armada", "kapal", "vessel", "lokasi", "section", "divisi",
+        "workshop", "uraian", "pekerjaan", "teknisi", "pic", "status", "prioritas", "priority",
+        "slipway", "progress", "progres", "survey", "estimasi", "target", "tgl", "tanggal", "nama",
+        "total", "selesai", "skor", "kpi", "no"
+      ];
+
+      // Cari baris header: baris (dari 15 baris pertama) dengan kecocokan kata kunci terbanyak.
+      // Google gviz sering gagal mendeteksi header bila semua kolom bertipe teks, atau bila ada baris judul di atas tabel.
+      function detectHeaderRow(matrix) {
+        var best = -1;
+        var bestScore = 0;
+        var limit = Math.min(matrix.length, 15);
+        for (var i = 0; i < limit; i++) {
+          var score = 0;
+          matrix[i].forEach(function (v) {
+            var cell = String(v || "").toLowerCase();
+            if (!cell || cell.length > 40) return;
+            for (var k = 0; k < HEADER_KEYWORDS.length; k++) {
+              if (cell.indexOf(HEADER_KEYWORDS[k]) !== -1) {
+                score++;
+                break;
+              }
+            }
+          });
+          if (score > bestScore) {
+            bestScore = score;
+            best = i;
+          }
+        }
+        if (best >= 0 && bestScore >= 2) return best;
+        // Fallback: baris pertama yang tidak kosong
+        for (var j = 0; j < matrix.length; j++) {
+          if (matrix[j].some(function (v) { return v !== ""; })) return j;
+        }
+        return -1;
+      }
+
+      function fetchSheetJsonp(sheetInfo) {
+        if (sheetInfo && sheetInfo.invalid) return Promise.reject(new Error(sheetInfo.reason));
+        return new Promise(function (resolve, reject) {
+          var cbName = "fidsGvizCb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+          var script = document.createElement("script");
+          var timer = setTimeout(function () {
+            cleanup();
+            reject(new Error("Timeout mengambil data Google Sheet"));
+          }, 10000);
+
+          function cleanup() {
+            clearTimeout(timer);
+            try {
+              delete window[cbName];
+            } catch (e) {
+              window[cbName] = undefined;
+            }
+            if (script.parentNode) script.parentNode.removeChild(script);
+          }
+
+          window[cbName] = function (resp) {
+            cleanup();
+            if (!resp || resp.status === "error" || !resp.table) {
+              reject(new Error("Spreadsheet tidak dapat dibaca. Pastikan akses diset ke 'Siapa saja yang memiliki link'."));
+              return;
+            }
+            var nCols = resp.table.cols.length;
+            // Semua baris sebagai array teks (headers=0 → baris judul ikut sebagai data)
+            var matrix = (resp.table.rows || []).map(function (r) {
+              var arr = [];
+              for (var idx = 0; idx < nCols; idx++) {
+                var cell = r && r.c && r.c[idx];
+                var val = cell ? (cell.f !== undefined && cell.f !== null ? cell.f : cell.v) : "";
+                arr.push(val === null || val === undefined ? "" : String(val).trim());
+              }
+              return arr;
+            });
+            var headerIdx = detectHeaderRow(matrix);
+            var headerRow = headerIdx >= 0 ? matrix[headerIdx] : [];
+            var cols = [];
+            for (var ci = 0; ci < nCols; ci++) {
+              var label = headerRow[ci] || (resp.table.cols[ci] && resp.table.cols[ci].label) || "";
+              label = String(label).trim() || "Kolom_" + (resp.table.cols[ci] && resp.table.cols[ci].id ? resp.table.cols[ci].id : ci);
+              cols.push(label);
+            }
+            var rows = matrix
+              .slice(headerIdx + 1)
+              .filter(function (arr) {
+                return arr.some(function (v) {
+                  return v !== "";
+                });
+              })
+              .map(function (arr) {
+                var obj = {};
+                cols.forEach(function (colName, idx) {
+                  if (obj[colName] === undefined || obj[colName] === "") obj[colName] = arr[idx];
+                });
+                return obj;
+              });
+            resolve({ headers: cols, rows: rows });
+          };
+
+          script.onerror = function () {
+            cleanup();
+            reject(new Error("Gagal memuat Google Sheet. Pastikan akses Bagikan = 'Siapa saja yang memiliki link (Viewer)', ID sheet benar, dan koneksi internet aktif."));
+          };
+
+          script.src =
+            "https://docs.google.com/spreadsheets/d/" +
+            sheetInfo.id +
+            "/gviz/tq?gid=" +
+            sheetInfo.gid +
+            "&headers=0&_=" +
+            Date.now() +
+            "&tqx=out:json;responseHandler:" +
+            cbName;
+          document.head.appendChild(script);
+        });
+      }
+
+      function findField(rowObj, candidates, customOverride) {
+        if (customOverride && rowObj[customOverride] !== undefined && rowObj[customOverride] !== "") {
+          return rowObj[customOverride];
+        }
+        var keys = Object.keys(rowObj);
+        for (var i = 0; i < candidates.length; i++) {
+          var cand = candidates[i].toLowerCase();
+          for (var j = 0; j < keys.length; j++) {
+            if (keys[j].toLowerCase().indexOf(cand) !== -1 && rowObj[keys[j]] !== "") {
+              return rowObj[keys[j]];
+            }
+          }
+        }
+        return "";
+      }
+
+      function mapWoRows(rows) {
+        return rows
+          .map(function (r, i) {
+            var noWo = findField(r, ["nomer dokumen", "nomor dokumen", "no wo", "no. wo", "work order", "wo"]);
+            var kapal = findField(r, ["departemen/armada", "armada", "kapal", "vessel", "nama kapal"]);
+            var lokasi = findField(
+              r,
+              ["lokasi kapal", "lokasi pekerjaan", "lokasi", "posisi", "dermaga", "jetty", "slipway", "site", "area"],
+              state.config.locColumn
+            );
+            var section = findField(r, ["section", "divisi", "workshop", "bagian"]);
+            var uraian = findField(r, ["uraian singkat", "uraian perbaikan", "uraian", "pekerjaan", "keluhan", "deskripsi"]);
+            var teknisi = findField(r, ["tim teknisi", "teknisi", "pic", "mekanik"]);
+            var status = findField(r, ["status", "keterangan status"]);
+            var prioritas = findField(r, ["scala prioritas", "skala prioritas", "prioritas", "priority"]);
+
+            if (!kapal && !uraian && !noWo) return null;
+            return {
+              noWo: noWo || "WO-" + (100 + i),
+              kapal: kapal || "ARMADA GALANGAN",
+              lokasi: lokasi || "GALANGAN ALIRAN JAYA",
+              section: section || "Workshop",
+              uraian: uraian || "-",
+              teknisi: teknisi || "-",
+              status: status || "OPEN",
+              prioritas: prioritas || "NORMAL"
+            };
+          })
+          .filter(Boolean);
+      }
+
+      function mapDockingRows(rows) {
+        return rows
+          .map(function (r) {
+            var kapal = findField(r, ["nama kapal", "armada", "kapal"]);
+            if (!kapal) return null;
+            var progRaw = findField(r, ["progress", "progres", "%"]).replace(/[^0-9.]/g, "");
+            return {
+              kapal: kapal,
+              jenis: findField(r, ["jenis", "survey", "tipe"]) || "Annual Survey",
+              slipway: findField(r, ["slipway", "lokasi", "dok"]) || "SLIPWAY 01",
+              tglNaik: findField(r, ["tgl naik", "tanggal naik", "mulai"]) || "-",
+              estSelesai: findField(r, ["estimasi", "target", "selesai"]) || "-",
+              pekerjaan: findField(r, ["pekerjaan", "uraian", "lingkup"]) || "-",
+              progress: progRaw ? Number(progRaw) : 50,
+              status: findField(r, ["status"]) || "ON DOCK"
+            };
+          })
+          .filter(Boolean);
+      }
+
+      function mapKpiRows(rows) {
+        return rows
+          .map(function (r) {
+            var nama = findField(r, ["nama teknisi", "teknisi", "nama"]);
+            if (!nama) return null;
+            var totalWo = Number(findField(r, ["total wo", "total"]).replace(/[^0-9]/g, "")) || 1;
+            var selesai = Number(findField(r, ["selesai", "done", "close"]).replace(/[^0-9]/g, "")) || 0;
+            var onTime = Number(findField(r, ["on-time", "on time", "tepat waktu"]).replace(/[^0-9]/g, "")) || 90;
+            var skor = Number(findField(r, ["skor", "kpi", "nilai"]).replace(/[^0-9.]/g, "")) || 85;
+            return {
+              nama: nama,
+              section: findField(r, ["section", "workshop"]) || "Workshop",
+              totalWo: totalWo,
+              selesai: selesai,
+              onTime: onTime,
+              skor: skor
+            };
+          })
+          .filter(Boolean)
+          .sort(function (a, b) {
+            return b.skor - a.skor;
+          });
+      }
+
+      function updateDetectedHeadersDatalist(headers) {
+        state.detectedHeaders = headers || [];
+        var dl = document.getElementById("detected-headers-list");
+        if (!dl) return;
+        dl.innerHTML = state.detectedHeaders
+          .map(function (h) {
+            return '<option value="' + esc(h) + '"></option>';
+          })
+          .join("");
+      }
+
+      function syncAllGoogleSheets(silent) {
+        var woInfo = extractSheetInfo(state.config.urlWo);
+        var syncBadge = document.getElementById("sync-badge");
+        var syncText = document.getElementById("sync-text");
+
+        if (!woInfo) {
+          syncBadge.classList.remove("error");
+          syncText.textContent = "● DEMO DATA (SIAP GOOGLE SHEET)";
+          state.kpiList = computeTechnicianKpiFromWo(state.woList);
+          refreshCurrentView();
+          return;
+        }
+
+        syncText.textContent = "● MENYINKRONKAN SHEET...";
+
+        fetchSheetJsonp(woInfo)
+          .then(function (res) {
+            updateDetectedHeadersDatalist(res.headers);
+            var mappedWo = mapWoRows(res.rows);
+            if (mappedWo.length === 0) {
+              throw new Error(
+                "Sheet terbaca (" + res.rows.length + " baris) tetapi kolom tidak dikenali. Kolom terdeteksi: " +
+                  res.headers.slice(0, 8).join(", ") +
+                  ". Pastikan ada kolom seperti No WO / Kapal / Uraian / Status."
+              );
+            }
+            state.woList = mappedWo;
+
+            // Optional Sheet 2 (Docking)
+            var dockInfo = extractSheetInfo(state.config.urlDock);
+            var dockPromise = dockInfo
+              ? fetchSheetJsonp(dockInfo).then(function (dRes) {
+                  var mappedD = mapDockingRows(dRes.rows);
+                  if (mappedD.length > 0) {
+                    state.dockingList = mappedD;
+                    state.customDockingLoaded = true;
+                    document.getElementById("docking-source-tag").textContent = "SUMBER: GOOGLE SHEET DOCKING";
+                  }
+                })
+              : Promise.resolve().then(function () {
+                  state.dockingList = deriveDockingFromWo(state.woList);
+                  document.getElementById("docking-source-tag").textContent = "SUMBER: AUTO-FILTER DOCKING DARI WO";
+                });
+
+            // Optional Sheet 3 (KPI Teknisi)
+            var kpiInfo = extractSheetInfo(state.config.urlKpi);
+            var kpiPromise = kpiInfo
+              ? fetchSheetJsonp(kpiInfo).then(function (kRes) {
+                  var mappedK = mapKpiRows(kRes.rows);
+                  if (mappedK.length > 0) {
+                    state.kpiList = mappedK;
+                    state.customKpiLoaded = true;
+                    document.getElementById("kpi-source-tag").textContent = "SUMBER: GOOGLE SHEET KPI TEKNISI";
+                  }
+                })
+              : Promise.resolve().then(function () {
+                  state.kpiList = computeTechnicianKpiFromWo(state.woList);
+                  document.getElementById("kpi-source-tag").textContent = "SUMBER: AGREGASI TIM TEKNISI WO";
+                });
+
+            return Promise.all([dockPromise, kpiPromise]);
+          })
+          .then(function () {
+            syncBadge.classList.remove("error");
+            syncText.textContent = "● LIVE SYNC (" + state.woList.length + " WO)";
+            refreshCurrentView();
+            if (!silent) showToast("Database Google Sheets berhasil terhubung!", "success");
+          })
+          .catch(function (err) {
+            syncBadge.classList.add("error");
+            syncText.textContent = "● GANGGUAN KONEKSI SHEET";
+            if (!silent) showToast(err.message || "Gagal menyinkronkan Google Sheet.", "error");
+          });
+      }
+
+      function refreshCurrentView() {
+        updateKpiStrip();
+        if (state.currentPage === 0) renderWoTable();
+        else if (state.currentPage === 1) renderDockingTable();
+        else renderKpiBoard();
+      }
+
+      /* ========================================================================
+         7. AUTO-CYCLE TIMER, MODAL & KEYBOARD/TOUCH BINDINGS
+         ======================================================================== */
+      function startAutoCycleLoop() {
+        var tickMs = 100;
+        setInterval(function () {
+          if (!state.autoPlay) return;
+          var modalOpen = !document.getElementById("settings-modal").classList.contains("hidden");
+          if (modalOpen) return;
+
+          state.elapsedMs += tickMs;
+          var totalMs = state.cycleDurationSec * 1000;
+          var pct = Math.min(100, (state.elapsedMs / totalMs) * 100);
+          var fillEl = document.getElementById("cycle-progress-fill");
+          if (fillEl) fillEl.style.width = pct + "%";
+
+          if (state.elapsedMs >= totalMs) {
+            var nextPage = (state.currentPage + 1) % 3;
+            switchPage(nextPage);
+          }
+        }, tickMs);
+      }
+
+      function toggleAutoPlay() {
+        state.autoPlay = !state.autoPlay;
+        document.getElementById("autoplay-icon").textContent = state.autoPlay ? "❚❚" : "▶";
+        document.getElementById("autoplay-label").textContent = state.autoPlay ? "AUTO" : "PAUSE";
+        document.getElementById("cycle-sec-text").textContent = state.autoPlay
+          ? "AUTO " + state.cycleDurationSec + " DTK"
+          : "DIJEDA";
+      }
+
+      function toggleTvMode() {
+        state.tvMode = !state.tvMode;
+        document.documentElement.classList.toggle("tv-large-mode", state.tvMode);
+        document.getElementById("btn-tv-mode").classList.toggle("tv-active", state.tvMode);
+        showToast(state.tvMode ? "Mode TV (Huruf Besar) Aktif" : "Mode Tampilan Standar", "warning");
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(function () {});
+          }
+        } else {
+          if (document.exitFullscreen) {
+            document.exitFullscreen().catch(function () {});
+          }
+        }
+      }
+
+      function openSettingsModal() {
+        document.getElementById("inp-url-wo").value = state.config.urlWo;
+        document.getElementById("inp-url-dock").value = state.config.urlDock;
+        document.getElementById("inp-url-kpi").value = state.config.urlKpi;
+        document.getElementById("inp-loc-col").value = state.config.locColumn;
+        document.getElementById("inp-cycle-sec").value = String(state.config.cycleSec);
+        document.getElementById("inp-ticker").value = state.config.ticker;
+        document.getElementById("settings-modal").classList.remove("hidden");
+      }
+
+      function closeSettingsModal() {
+        document.getElementById("settings-modal").classList.add("hidden");
+      }
+
+      function bindEvents() {
+        // Page pills
+        document.querySelectorAll(".page-pill").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            switchPage(Number(btn.getAttribute("data-page")));
+          });
+        });
+
+        // WO filter pills
+        document.querySelectorAll(".filter-pill").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            document.querySelectorAll(".filter-pill").forEach(function (b) {
+              b.classList.remove("active");
+            });
+            btn.classList.add("active");
+            state.woFilter = btn.getAttribute("data-filter");
+            renderWoTable();
+          });
+        });
+
+        // WO search input
+        document.getElementById("wo-search-input").addEventListener("input", function (e) {
+          state.woSearch = e.target.value;
+          renderWoTable();
+        });
+
+        // Header buttons
+        document.getElementById("btn-autoplay").addEventListener("click", toggleAutoPlay);
+        document.getElementById("btn-tv-mode").addEventListener("click", toggleTvMode);
+        document.getElementById("btn-open-settings").addEventListener("click", openSettingsModal);
+        document.getElementById("btn-fullscreen").addEventListener("click", toggleFullscreen);
+
+        // Modal actions
+        document.getElementById("btn-close-modal").addEventListener("click", closeSettingsModal);
+        document.getElementById("btn-cancel-modal").addEventListener("click", closeSettingsModal);
+
+        document.getElementById("btn-save-settings").addEventListener("click", function () {
+          state.config.urlWo = document.getElementById("inp-url-wo").value.trim();
+          state.config.urlDock = document.getElementById("inp-url-dock").value.trim();
+          state.config.urlKpi = document.getElementById("inp-url-kpi").value.trim();
+          state.config.locColumn = document.getElementById("inp-loc-col").value.trim();
+          state.config.cycleSec = Number(document.getElementById("inp-cycle-sec").value) || 12;
+          state.config.ticker = document.getElementById("inp-ticker").value.trim() || DEFAULT_TICKER;
+
+          state.cycleDurationSec = state.config.cycleSec;
+          document.getElementById("cycle-sec-text").textContent = "AUTO " + state.cycleDurationSec + " DTK";
+          document.getElementById("ticker-text").textContent = state.config.ticker;
+
+          saveConfig();
+          closeSettingsModal();
+          syncAllGoogleSheets(false);
+        });
+
+        document.getElementById("btn-reset-demo").addEventListener("click", function () {
+          state.config.urlWo = "";
+          state.config.urlDock = "";
+          state.config.urlKpi = "";
+          state.config.locColumn = "";
+          state.woList = DEMO_WO.slice();
+          state.dockingList = DEMO_DOCKING.slice();
+          state.kpiList = computeTechnicianKpiFromWo(state.woList);
+          saveConfig();
+          closeSettingsModal();
+          syncAllGoogleSheets(true);
+          showToast("Data demo galangan dimuat ulang.", "warning");
+        });
+
+        // Keyboard shortcuts (1, 2, 3, Space, T, S, F, Escape)
+        document.addEventListener("keydown", function (e) {
+          var tag = (e.target && e.target.tagName) || "";
+          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
+            if (e.key === "Escape") closeSettingsModal();
+            return;
+          }
+          if (e.key === "1") switchPage(0);
+          else if (e.key === "2") switchPage(1);
+          else if (e.key === "3") switchPage(2);
+          else if (e.code === "Space") {
+            e.preventDefault();
+            toggleAutoPlay();
+          } else if (e.key === "t" || e.key === "T") toggleTvMode();
+          else if (e.key === "s" || e.key === "S") {
+            e.preventDefault();
+            openSettingsModal();
+          } else if (e.key === "f" || e.key === "F") toggleFullscreen();
+          else if (e.key === "Escape") closeSettingsModal();
+        });
+      }
+
+      /* ========================================================================
+         8. INSTANT INITIALIZATION (< 20ms, ZERO EXTERNAL DEPENDENCIES)
+         ======================================================================== */
+      function init() {
+        loadConfig();
+        document.getElementById("ticker-text").textContent = state.config.ticker;
+        document.getElementById("cycle-sec-text").textContent = "AUTO " + state.cycleDurationSec + " DTK";
+        state.kpiList = computeTechnicianKpiFromWo(state.woList);
+
+        bindEvents();
+        startWoAutoScroll();
+        updateWitaClock();
+        setInterval(updateWitaClock, 1000);
+
+        switchPage(0);
+        startAutoCycleLoop();
+
+        if (state.config.urlWo) {
+          syncAllGoogleSheets(true);
+        }
+        // Background silent refresh every 60 seconds
+        setInterval(function () {
+          if (state.config.urlWo) syncAllGoogleSheets(true);
+        }, 60000);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
